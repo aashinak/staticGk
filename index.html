@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>GK Practice</title>
+<meta name="claude:search" content="A quiz and flashcard practice app for static general knowledge. Home dashboard links to every topic. Topics: GK (Authors and Books, Autobiographies, SSC must-know), Polity (Parts and Articles of the Indian Constitution), and a progress dashboard. Multiple-choice quizzes, flip cards, and revision lists.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181816" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237fc3ae'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23181816'%3EGK%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GK Practice"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--tx:#1f1d1a;--mu:#6d6860;--ac:#2f5d50;--acx:#fff;--bd:#e4dfd6;--ok:#2e7d4f;--no:#b3392f;--okb:#e3f3e9;--nob:#f9e4e1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181816;--card:#23221f;--tx:#efece6;--mu:#a29d93;--ac:#7fc3ae;--acx:#10201b;--bd:#37352f;--ok:#7fd1a0;--no:#f09088;--okb:#1e3326;--nob:#3a2220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181816;--card:#23221f;--tx:#efece6;--mu:#a29d93;--ac:#7fc3ae;--acx:#10201b;--bd:#37352f;--ok:#7fd1a0;--no:#f09088;--okb:#1e3326;--nob:#3a2220;color-scheme:dark}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:4px 0 2px}p.s{color:var(--mu);margin:0 0 18px;font-family:system-ui,sans-serif;font-size:14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+button{font:600 15px system-ui,sans-serif;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 14px;cursor:pointer}
+button.on,button.p{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.tabs button{flex:1;font-size:13px;padding:10px 6px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-top:12px}
+.q{font-size:20px;margin:0 0 14px}.meta{font:13px system-ui,sans-serif;color:var(--mu);display:flex;justify-content:space-between;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font-weight:500}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.opt.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.note{font:14px system-ui,sans-serif;color:var(--mu);margin-top:10px}
+.flip{min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;font-size:22px}
+.flip small{font:13px system-ui,sans-serif;color:var(--mu);margin-top:10px}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac)}
+.list div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:15px}.list span{color:var(--mu);text-align:right;font-family:system-ui,sans-serif;font-size:14px}
+input[type=search]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:15px system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.tile{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}.tile b{display:block;font-size:26px}.tile span{font:13px system-ui,sans-serif;color:var(--mu)}
+h2{font-size:17px;margin:22px 0 2px}#nav button{font-size:15px}
+html{-webkit-text-size-adjust:100%}button,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+button{min-height:44px}button:active{transform:scale(.98)}
+#nav{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px}#nav:empty{display:none}#nav b{font-size:20px}
+#secs{overflow-x:auto;scrollbar-width:none;margin-bottom:10px}#secs::-webkit-scrollbar{display:none}#secs button{flex:1 0 auto;white-space:nowrap;font-size:14px;padding:10px 14px}
+#modes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 6px}#modes button{padding:10px 4px}
+.opt{padding:14px;font-size:16px;line-height:1.35}.q{font-size:19px;line-height:1.35}
+.row button{flex:1 1 130px}.flip{min-height:240px;padding:24px 18px}
+.list span{max-width:55%}input[type=search]{font-size:16px;padding:12px}
+.topic small{font-weight:500;opacity:.75;margin-left:4px}
+h1{font-size:24px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* sections = pills, modes = underline tabs */
+#secs button{border-radius:999px;font-size:13px;padding:8px 16px;min-height:40px}
+#modes{grid-template-columns:repeat(4,1fr);gap:0;margin:2px 0 10px}
+#modes button{background:none;border:0;border-bottom:3px solid var(--bd);border-radius:0;color:var(--tx);font-size:14.5px;font-weight:600;line-height:1.2;padding:12px 2px;min-height:50px}
+#modes button.p{background:none;color:var(--ac);border-bottom:4px solid var(--ac)}
+#modes button.tg{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;margin-top:10px;font-size:14px;padding:8px 14px}
+#modes button.tg.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+</style></head><body><main>
+<div id="hd"><h1>GK Practice</h1><p class="s">Your handwritten notes, turned into drills.</p></div>
+<div id="nav"></div><div class="tabs" id="secs"></div><div class="row" id="modes"></div><div id="view"></div>
+</main>
+<script>
+// Format: Title|Person|optional note
+const A=`The Room on the Roof|Ruskin Bond
+Listen to Your Heart|Ruskin Bond
+Delhi Is Not So Far|Ruskin Bond
+The Blue Umbrella|Ruskin Bond
+The Great Indian Journey|Ruskin Bond
+The Girl on the Train|Ruskin Bond
+The World Outside My Window|Ruskin Bond
+Handful of Nuts|Ruskin Bond
+The Banyan Tree|Ruskin Bond
+The Roads to Mussoorie|Ruskin Bond
+Dehra|Ruskin Bond
+The Adventures at School|Ruskin Bond
+The Wonderful Life|Ruskin Bond
+The Golden Years|Ruskin Bond
+Bachelor of Arts|RK Narayan
+The English Teacher|RK Narayan
+Swami and Friends|RK Narayan
+The Guide|RK Narayan
+The Vendor of Sweets|RK Narayan
+The Dark Room|RK Narayan
+Languages of Truth|Salman Rushdie
+Imaginary Homelands|Salman Rushdie
+Victory City|Salman Rushdie
+The Golden House|Salman Rushdie
+Midnight's Children|Salman Rushdie|1981 Booker Prize
+The Namesake|Jhumpa Lahiri
+Interpreter of Maladies|Jhumpa Lahiri|Won the Pulitzer Prize for Fiction in 2000
+The Lowland|Jhumpa Lahiri
+Unaccustomed Earth|Jhumpa Lahiri
+Whereabouts|Jhumpa Lahiri
+In Other Words|Jhumpa Lahiri
+Kerala: God's Own Country|Shashi Tharoor
+Pride, Prejudice and Punditry|Shashi Tharoor
+Why I Am a Hindu|Shashi Tharoor
+The Battle of Belonging|Shashi Tharoor
+Bookless in Baghdad|Shashi Tharoor
+Wings of Fire|APJ Abdul Kalam|Kalam: 11th President of India (2002–2007); Bharat Ratna 1997
+India 2020: A Vision for the New Millennium|APJ Abdul Kalam
+Ignited Minds|APJ Abdul Kalam
+Target 3 Billion|APJ Abdul Kalam
+You Are Unique|APJ Abdul Kalam
+Guiding Souls|APJ Abdul Kalam
+Turning Points|APJ Abdul Kalam
+Inspiring Thoughts|APJ Abdul Kalam
+Indomitable Spirit|APJ Abdul Kalam
+Five Point Someone|Chetan Bhagat|Numbers in book names
+One Night @ the Call Centre|Chetan Bhagat
+Half Girlfriend|Chetan Bhagat
+Revolution 2020|Chetan Bhagat
+The 3 Mistakes of My Life|Chetan Bhagat
+2 States|Chetan Bhagat
+400 Days|Chetan Bhagat
+One Indian Girl|Chetan Bhagat
+The God of Small Things|Arundhati Roy|1st Indian (woman) to win the Booker Prize, in 1997
+The Ministry of Utmost Happiness|Arundhati Roy
+The End of Imagination|Arundhati Roy
+Capitalism: A Ghost Story|Arundhati Roy
+Walking with the Comrades|Arundhati Roy
+Sleeping on Jupiter|Anuradha Roy|Titles related to space and world
+The Earth Spinner|Anuradha Roy
+An Atlas of Impossible Longing|Anuradha Roy
+The Folded Earth|Anuradha Roy
+India After Gandhi|Ramachandra Guha|Freedom-time names
+Gandhi Before India|Ramachandra Guha
+Makers of Modern India|Ramachandra Guha
+The Commonwealth of Cricket|Ramachandra Guha
+The Discovery of India|Jawaharlal Nehru
+Glimpses of World History|Jawaharlal Nehru
+The Unity of India|Jawaharlal Nehru
+A Bunch of Old Letters|Jawaharlal Nehru
+Wise and Otherwise|Sudha Murty
+3000 Stitches|Sudha Murty
+Grandma's Bag of Stories|Sudha Murty
+Dollar Bahu|Sudha Murty
+Gopi Diaries|Sudha Murty
+The White Tiger|Aravind Adiga|Booker Prize 2008
+Selection Day|Aravind Adiga
+Amnesty|Aravind Adiga
+Last Man in Tower|Aravind Adiga
+Between the Assassinations|Aravind Adiga
+A Passage to England|Nirad C. Chaudhuri
+A Passage to India|E.M. Forster
+Capital and Growth / Value and Capital|John Hicks
+The Google Story|David A. Vise
+The Silent Cry|Kenzaburo Oe
+Fasting, Feasting|Anita Desai
+Clear Light of Day|Anita Desai
+The Inheritance of Loss|Kiran Desai
+Animal Farm|George Orwell
+Lajja|Taslima Nasrin
+Burnt Sugar|Avni Doshi
+Red Earth and Pouring Rain|Vikram Chandra
+The Mountain of Light|Indu Sundaresan
+Heart Lamp|Banu Mushtaq|International Booker Prize; translated by Deepa Bhasthi
+Tomb of Sand|Geetanjali Shree|International Booker Prize 2022; translated by Daisy Rockwell
+Flesh|David Szalay|Booker Prize 2025`;
+const B=`The Audacity of Hope|Barack Obama
+Dreams from My Father: A Story of Race and Inheritance|Barack Obama
+Becoming|Michelle Obama
+The Light We Carry|Michelle Obama
+A Century Is Not Enough|Sourav Ganguly
+Straight from the Heart|Kapil Dev
+Golden Boy|Neeraj Chopra|By Navdeep Singh Gill. Tokyo gold in javelin: Aug 7, 2021, 87.58 m
+Golden Girl|P.T. Usha
+Playing It My Way|Sachin Tendulkar
+Ratan Tata: The Authorised Biography|Ratan Tata|Written by Dr. Thomas Mathew
+Beneath the Surface: My Story|Michael Phelps|Most gold medals in a single Olympics: 8 (Beijing 2008). Overall 28 medals: 23 gold, 3 silver, 2 bronze
+My Life|Bill Clinton
+The Test of My Life|Yuvraj Singh
+Ace Against Odds|Sania Mirza
+The Road Ahead|Bill Gates
+My Story|Kamala Das
+Waiting for a Visa|B.R. Ambedkar
+A Shot at History|Abhinav Bindra|2008 Olympic gold
+Playing to Win|Saina Nehwal|First Indian to win an Olympic medal in badminton (2012)
+Hit Refresh|Satya Nadella
+Beyond the Lines|Kuldip Nayar
+The Insider|P.V. Narasimha Rao|9th PM of India
+Fearless Governance|Kiran Bedi|First woman IPS officer in India
+Goal|Major Dhyan Chand|Hockey wizard. National Sports Day: Aug 29
+Two Times|P.V. Sindhu|Silver in badminton, Rio 2016
+Moonwalk|Michael Jackson
+Why I Am an Atheist|Bhagat Singh
+Mind Master|Viswanathan Anand
+281 and Beyond|VVS Laxman
+Undisputed Truth|Mike Tyson
+Unbreakable|Mary Kom
+At the Close of Play|Ricky Ponting
+Long Walk to Freedom|Nelson Mandela
+Born Again on the Mountain|Arunima Sinha|First Indian woman amputee to climb Mt Everest
+The Fall of a Sparrow|Salim Ali
+Unguarded|Mithali Raj
+6 Machine|Chris Gayle
+Beating the Field|Brian Lara
+The Race of My Life|Milkha Singh
+Freedom in Exile|Dalai Lama
+Serve to Win|Novak Djokovic
+My Side|David Beckham
+No Spin|Shane Warne
+Straight Drive|Sunil Gavaskar
+Wide Angle|Anil Kumble
+An Autobiography|Jawaharlal Nehru`;
+const C=`Arthashastra|Kautilya (Chanakya)
+Mudrarakshasa|Vishakhadatta
+Abhijnanashakuntalam|Kalidasa
+Meghaduta|Kalidasa
+Raghuvamsha|Kalidasa
+Kumarasambhava|Kalidasa
+Mrichchhakatika|Shudraka
+Rajatarangini|Kalhana|History of Kashmir
+Harshacharita|Banabhatta|Biography of Harshavardhana
+Kadambari|Banabhatta
+Buddhacharita|Ashvaghosha
+Gita Govinda|Jayadeva
+Ashtadhyayi|Panini|Sanskrit grammar
+Mahabhashya|Patanjali
+Yoga Sutras|Patanjali
+Charaka Samhita|Charaka|Medicine
+Sushruta Samhita|Sushruta|Surgery
+Aryabhatiya|Aryabhata
+Brihatsamhita|Varahamihira
+Lilavati|Bhaskaracharya|Mathematics
+Indica|Megasthenes|Greek ambassador at Chandragupta Maurya's court
+Kitab-ul-Hind|Al-Biruni|Came with Mahmud of Ghazni
+Padmavat|Malik Muhammad Jayasi
+Akbarnama|Abul Fazl
+Ain-i-Akbari|Abul Fazl
+Baburnama (Tuzuk-i-Baburi)|Babur
+Humayun-nama|Gulbadan Begum
+Tuzuk-i-Jahangiri|Jahangir
+Tarikh-i-Firozshahi|Ziauddin Barani
+Shahnameh|Firdausi
+Ramcharitmanas|Tulsidas
+Sur Sagar|Surdas
+Bijak|Kabir
+Ramayana|Valmiki
+Mahabharata|Ved Vyasa
+Gitanjali|Rabindranath Tagore|Nobel Prize in Literature 1913
+Gora|Rabindranath Tagore
+Anandamath|Bankim Chandra Chatterjee|Contains Vande Mataram
+Neel Darpan|Dinabandhu Mitra
+Godaan|Premchand
+Gaban|Premchand
+Nirmala|Premchand
+Madhushala|Harivansh Rai Bachchan
+Kamayani|Jaishankar Prasad
+Devdas|Sarat Chandra Chattopadhyay
+Pather Panchali|Bibhutibhushan Bandopadhyay
+Malgudi Days|R.K. Narayan
+Train to Pakistan|Khushwant Singh
+The Shadow Lines|Amitav Ghosh
+Sea of Poppies|Amitav Ghosh
+A Suitable Boy|Vikram Seth
+The Argumentative Indian|Amartya Sen
+Development as Freedom|Amartya Sen
+Hind Swaraj|Mahatma Gandhi
+Gitarahasya|Bal Gangadhar Tilak
+The Indian Struggle|Subhas Chandra Bose
+Annihilation of Caste|B.R. Ambedkar
+Poverty and Un-British Rule in India|Dadabhai Naoroji
+Unhappy India|Lala Lajpat Rai
+Satyarth Prakash|Dayanand Saraswati
+The Wealth of Nations|Adam Smith
+Das Kapital|Karl Marx
+The Prince|Machiavelli
+Utopia|Thomas More
+The Republic|Plato
+The Social Contract|Rousseau
+Leviathan|Thomas Hobbes
+Origin of Species|Charles Darwin
+A Brief History of Time|Stephen Hawking
+Paradise Lost|John Milton
+Gulliver's Travels|Jonathan Swift
+Pride and Prejudice|Jane Austen
+Oliver Twist|Charles Dickens
+War and Peace|Leo Tolstoy
+Don Quixote|Cervantes
+Mein Kampf|Adolf Hitler
+The Story of My Experiments with Truth|Mahatma Gandhi|Autobiography
+India Wins Freedom|Maulana Abul Kalam Azad|Autobiography
+My Journey|APJ Abdul Kalam|Autobiography
+My Truth|Indira Gandhi
+My Country My Life|L.K. Advani|Autobiography
+Turbulent Years|Pranab Mukherjee
+One Life Is Not Enough|K. Natwar Singh
+The Accidental Prime Minister|Sanjaya Baru
+I Do What I Do|Raghuram Rajan
+Exam Warriors|Narendra Modi
+Sunny Days|Sunil Gavaskar|Autobiography
+Autobiography of a Yogi|Paramahansa Yogananda
+I Am Malala|Malala Yousafzai
+The Diary of a Young Girl|Anne Frank
+The Story of My Life|Helen Keller
+Open|Andre Agassi`;
+const parse=t=>t.split("\n").map(l=>l.split("|")).map(([a,b,c])=>({t:a,w:b,n:c||""}));
+const G=[{name:"Authors & Books",items:parse(A),who:"Who wrote",by:"Which book is by",lab:"Author"},
+{name:"Autobiographies",items:parse(B),who:"Whose book is",by:"Which book is by",lab:"Person"},
+{name:"SSC Must-Know",items:parse(C),who:"Who wrote",by:"Which book is by",lab:"Author"}];
+const PT=parse(`Part I|The Union and its Territory|Arts 1–4
+Part II|Citizenship|Arts 5–11
+Part III|Fundamental Rights|Arts 12–35
+Part IV|Directive Principles of State Policy|Arts 36–51
+Part IVA|Fundamental Duties|Art 51A
+Part V|The Union|Arts 52–151
+Part VI|The States|Arts 152–237
+Part VII|The States in Part B of the First Schedule (Repealed)|Art 238
+Part VIII|The Union Territories|Arts 239–242
+Part IX|The Panchayats|Arts 243–243O
+Part IXA|The Municipalities|Arts 243P–243ZG
+Part IXB|The Co-operative Societies|Arts 243ZH–243ZT
+Part X|The Scheduled and Tribal Areas|Arts 244–244A
+Part XI|Relations between the Union and the States|Arts 245–263
+Part XII|Finance, Property, Contracts and Suits|Arts 264–300A
+Part XIII|Trade, Commerce and Intercourse within the Territory of India|Arts 301–307
+Part XIV|Services under the Union and the States|Arts 308–323
+Part XIVA|Tribunals|Arts 323A–323B
+Part XV|Elections|Arts 324–329A
+Part XVI|Special Provisions relating to Certain Classes|Arts 330–342A
+Part XVII|Official Language|Arts 343–351
+Part XVIII|Emergency Provisions|Arts 352–360
+Part XIX|Miscellaneous|Arts 361–367
+Part XX|Amendment of the Constitution|Art 368
+Part XXI|Temporary, Transitional and Special Provisions|Arts 369–392
+Part XXII|Short title, Commencement, Authoritative Text in Hindi and Repeals|Arts 393–395`);
+const AR=parse(`Art. 1|Name and territory of the Union|Part I
+Art. 2|Admission or establishment of new States|Part I
+Art. 3|Formation of new States and alteration of boundaries|Part I
+Art. 5|Citizenship at the commencement of the Constitution|Part II
+Art. 11|Parliament to regulate citizenship by law|Part II
+Art. 12|Definition of State|Part III
+Art. 13|Laws inconsistent with Fundamental Rights|Part III
+Art. 14|Equality before law|Part III
+Art. 15|Prohibition of discrimination|Part III
+Art. 16|Equality of opportunity in public employment|Part III
+Art. 17|Abolition of untouchability|Part III
+Art. 18|Abolition of titles|Part III
+Art. 19|Protection of six freedoms|Part III
+Art. 20|Protection in respect of conviction for offences|Part III
+Art. 21|Protection of life and personal liberty|Part III
+Art. 21A|Right to education|Part III
+Art. 22|Protection against arrest and detention|Part III
+Art. 23|Prohibition of traffic in human beings and forced labour|Part III
+Art. 24|Prohibition of child labour in factories|Part III
+Art. 25|Freedom of conscience and religion|Part III
+Art. 26|Freedom to manage religious affairs|Part III
+Art. 27|Freedom from taxes for promotion of a religion|Part III
+Art. 28|Freedom from religious instruction in educational institutions|Part III
+Art. 29|Protection of interests of minorities|Part III
+Art. 30|Right of minorities to establish educational institutions|Part III
+Art. 32|Right to constitutional remedies|Part III
+Art. 38|State to secure a social order for the welfare of the people|Part IV
+Art. 39A|Equal justice and free legal aid|Part IV
+Art. 40|Organisation of village panchayats|Part IV
+Art. 44|Uniform civil code|Part IV
+Art. 45|Early childhood care and education for children below six|Part IV
+Art. 48A|Protection and improvement of environment|Part IV
+Art. 50|Separation of judiciary from executive|Part IV
+Art. 51|Promotion of international peace and security|Part IV
+Art. 51A|Fundamental duties|Part IVA
+Art. 52|The President of India|Part V
+Art. 53|Executive power of the Union|Part V
+Art. 54|Election of the President|Part V
+Art. 56|Term of office of the President|Part V
+Art. 61|Impeachment of the President|Part V
+Art. 63|The Vice-President of India|Part V
+Art. 64|Vice-President as ex officio Chairman of Rajya Sabha|Part V
+Art. 72|President's power to grant pardons|Part V
+Art. 74|Council of Ministers to aid and advise the President|Part V
+Art. 75|Other provisions as to Ministers|Part V
+Art. 76|Attorney General for India|Part V
+Art. 79|Constitution of Parliament|Part V
+Art. 80|Composition of Rajya Sabha|Part V
+Art. 81|Composition of Lok Sabha|Part V
+Art. 85|Sessions, prorogation and dissolution of Parliament|Part V
+Art. 93|Speaker and Deputy Speaker of Lok Sabha|Part V
+Art. 102|Disqualification for membership of Parliament|Part V
+Art. 108|Joint sitting of both Houses|Part V
+Art. 110|Definition of Money Bill|Part V
+Art. 112|Annual financial statement (Budget)|Part V
+Art. 123|President's power to promulgate ordinances|Part V
+Art. 124|Establishment and constitution of Supreme Court|Part V
+Art. 129|Supreme Court as a court of record|Part V
+Art. 131|Original jurisdiction of Supreme Court|Part V
+Art. 136|Special leave to appeal|Part V
+Art. 141|Law declared by Supreme Court binding|Part V
+Art. 143|Advisory jurisdiction of Supreme Court|Part V
+Art. 148|Comptroller and Auditor General of India|Part V
+Art. 153|Governors of States|Part VI
+Art. 155|Appointment of Governor|Part VI
+Art. 163|Council of Ministers to aid and advise the Governor|Part VI
+Art. 165|Advocate General for the State|Part VI
+Art. 168|Constitution of Legislatures in States|Part VI
+Art. 169|Abolition or creation of Legislative Councils|Part VI
+Art. 200|Assent to Bills by Governor|Part VI
+Art. 213|Governor's power to promulgate ordinances|Part VI
+Art. 214|High Courts for States|Part VI
+Art. 226|Power of High Courts to issue writs|Part VI
+Art. 239AA|Special provisions with respect to Delhi|Part VIII
+Art. 243D|Reservation of seats in Panchayats|Part IX
+Art. 244|Administration of Scheduled and Tribal Areas|Part X
+Art. 246|Subject-matter of laws made by Parliament and State Legislatures|Part XI
+Art. 248|Residuary powers of legislation|Part XI
+Art. 249|Parliament's power to legislate on a State List matter in national interest|Part XI
+Art. 254|Inconsistency between Union and State laws|Part XI
+Art. 262|Adjudication of inter-State water disputes|Part XI
+Art. 263|Inter-State Council|Part XI
+Art. 265|Taxes not to be imposed save by authority of law|Part XII
+Art. 266|Consolidated Funds and Public Accounts|Part XII
+Art. 267|Contingency Fund|Part XII
+Art. 280|Finance Commission|Part XII
+Art. 300A|Right to property|Part XII
+Art. 301|Freedom of trade, commerce and intercourse|Part XIII
+Art. 312|All-India Services|Part XIV
+Art. 315|Public Service Commissions|Part XIV
+Art. 323A|Administrative tribunals|Part XIVA
+Art. 324|Superintendence of elections by Election Commission|Part XV
+Art. 326|Adult suffrage|Part XV
+Art. 330|Reservation of seats for SCs and STs in Lok Sabha|Part XVI
+Art. 338|National Commission for Scheduled Castes|Part XVI
+Art. 340|Commission to investigate conditions of backward classes|Part XVI
+Art. 343|Official language of the Union|Part XVII
+Art. 348|Language of Supreme Court and High Courts|Part XVII
+Art. 351|Directive for development of the Hindi language|Part XVII
+Art. 352|Proclamation of National Emergency|Part XVIII
+Art. 355|Duty of the Union to protect States|Part XVIII
+Art. 356|President's Rule (failure of constitutional machinery in States)|Part XVIII
+Art. 360|Financial Emergency|Part XVIII
+Art. 365|Effect of failure to comply with Union directions|Part XIX
+Art. 368|Power of Parliament to amend the Constitution|Part XX
+Art. 370|Temporary provisions for Jammu and Kashmir (abrogated 2019)|Part XXI
+Art. 371|Special provisions for certain States|Part XXI`);
+AR.push(...parse(`Art. 33|Power of Parliament to modify Fundamental Rights for armed forces|Part III
+Art. 35|Legislation to give effect to Fundamental Rights|Part III
+Art. 39|Certain principles of policy to be followed by the State|Part IV
+Art. 42|Just and humane conditions of work and maternity relief|Part IV
+Art. 43|Living wage for workers|Part IV
+Art. 46|Promotion of educational and economic interests of SCs, STs and weaker sections|Part IV
+Art. 47|Duty of State to raise nutrition, living standard and public health|Part IV
+Art. 48|Organisation of agriculture and animal husbandry|Part IV
+Art. 58|Qualifications for election as President|Part V
+Art. 60|Oath or affirmation by the President|Part V
+Art. 66|Election of the Vice-President|Part V
+Art. 71|Matters relating to election of President and Vice-President|Part V
+Art. 78|Duties of the Prime Minister regarding Council of Ministers|Part V
+Art. 83|Duration of Houses of Parliament|Part V
+Art. 84|Qualification for membership of Parliament|Part V
+Art. 89|Chairman and Deputy Chairman of Rajya Sabha|Part V
+Art. 105|Powers and privileges of Houses of Parliament|Part V
+Art. 111|Assent to Bills by the President|Part V
+Art. 120|Language to be used in Parliament|Part V
+Art. 125|Salaries of Supreme Court Judges|Part V
+Art. 137|Review of judgments by Supreme Court|Part V
+Art. 156|Term of office of Governor|Part VI
+Art. 161|Governor's power to grant pardons|Part VI
+Art. 164|Other provisions as to State Ministers|Part VI
+Art. 172|Duration of State Legislatures|Part VI
+Art. 178|Speaker and Deputy Speaker of State Legislative Assembly|Part VI
+Art. 202|Annual financial statement of the State|Part VI
+Art. 217|Appointment and conditions of office of High Court Judge|Part VI
+Art. 222|Transfer of a Judge from one High Court to another|Part VI
+Art. 233|Appointment of district judges|Part VI
+Art. 239|Administration of Union Territories|Part VIII
+Art. 243G|Powers and responsibilities of Panchayats|Part IX
+Art. 243I|Constitution of Finance Commission by the State (Panchayats)|Part IX
+Art. 243K|Elections to Panchayats (State Election Commission)|Part IX
+Art. 243Q|Constitution of Municipalities|Part IXA
+Art. 275|Grants from the Union to certain States|Part XII
+Art. 279A|Goods and Services Tax Council|Part XII
+Art. 292|Borrowing by the Government of India|Part XII
+Art. 311|Dismissal, removal or reduction in rank of civil servants|Part XIV
+Art. 317|Removal and suspension of Public Service Commission member|Part XIV
+Art. 335|Claims of SCs and STs to services and posts|Part XVI
+Art. 342|Scheduled Tribes|Part XVI
+Art. 344|Commission and Committee of Parliament on official language|Part XVII
+Art. 350A|Facilities for instruction in mother tongue at primary stage|Part XVII
+Art. 350B|Special Officer for linguistic minorities|Part XVII
+Art. 358|Suspension of Article 19 during emergencies|Part XVIII
+Art. 359|Suspension of enforcement of Fundamental Rights during emergencies|Part XVIII
+Art. 361|Protection of President and Governors|Part XIX
+Art. 366|Definitions|Part XIX
+Art. 371A|Special provision for Nagaland|Part XXI
+Art. 371J|Special provision for Karnataka (Hyderabad-Karnataka region)|Part XXI
+Art. 393|Short title|Part XXII
+Art. 394A|Authoritative text in Hindi language|Part XXII
+Art. 395|Repeals|Part XXII`));
+AR.sort((a,b)=>parseInt(a.t.slice(5))-parseInt(b.t.slice(5))||a.t.localeCompare(b.t,undefined,{numeric:true}));
+const HY=new Set("1 3 12 13 14 15 16 17 18 19 20 21 21A 22 23 24 25 26 28 29 30 32 39A 40 44 45 48A 50 51A 52 53 54 61 63 64 66 72 74 75 76 78 79 80 81 85 93 102 108 110 112 123 124 129 131 136 141 143 148 153 155 161 163 165 169 200 213 214 226 239AA 243D 244 246 248 249 254 262 263 266 267 275 279A 280 300A 301 311 312 315 324 326 330 338 340 342 343 348 350A 350B 351 352 356 358 359 360 368 370 371 371A 394A".split(" "));
+AR.forEach(a=>a.h=HY.has(a.t.slice(5)));
+let flt=true;const pool=s=>s.name=="Articles"&&flt?s.items.filter(x=>x.h):s.items;
+const P=[{name:"Parts",items:PT,lab:"Subject",g:(it,I)=>[
+ {q:`${it.t} deals with which subject?`,ans:it.w,pool:I.map(x=>x.w)},
+ {q:`Which Part of the Constitution deals with “${it.w}”?`,ans:it.t,pool:I.map(x=>x.t)},
+ {q:`Which Part contains ${it.n}?`,ans:it.t,pool:I.map(x=>x.t)}][Math.random()*3|0]},
+{name:"Articles",items:AR,lab:"Subject",g:(it,I)=>[
+ {q:`What does ${it.t} deal with?`,ans:it.w,pool:I.map(x=>x.w)},
+ {q:`Which Article deals with “${it.w}”?`,ans:it.t,pool:I.map(x=>x.t)},
+ {q:`${it.t} belongs to which Part?`,ans:it.n,pool:I.map(x=>x.n)}][Math.random()*3|0]}];
+
+let area="dash",si=0,mode="quiz",st={},view=document.getElementById("view");
+// To add a new topic later: build its sections like G/P, then push {id,name,desc,L:[sections]} to T.
+const T=[{id:"gk",name:"GK",desc:"Books, authors and autobiographies",L:G},{id:"pol",name:"Polity",desc:"Parts and articles of the Constitution",L:P}],
+cur=()=>(T.find(t=>t.id==area)||T[0]).L,jump=(a,i)=>{area=a;si=i;mode="quiz";st={};go()};
+const K="gkstats1",ymd=(o=0)=>{const d=new Date(Date.now()-o*864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const blank=()=>({items:{},secs:{},days:{},rounds:0});
+const load=()=>{try{return JSON.parse(localStorage.getItem(K))||blank()}catch(e){return blank()}};
+const save=d=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
+function rec(sec,it,ok){const d=load(),k=sec+"|"+it.t,i=ok?0:1;(d.items[k]=d.items[k]||[0,0])[i]++;(d.secs[sec]=d.secs[sec]||[0,0])[i]++;d.days[ymd()]=(d.days[ymd()]||0)+1;save(d)}
+function rnd(){const d=load();d.rounds++;save(d)}
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const weakOf=s=>{const d=load();return s.items.filter(it=>{const x=d.items[s.name+"|"+it.t];return x&&x[1]>x[0]})};
+function head(){
+ const d=area=="dash",t=T.find(x=>x.id==area);
+ hd.style.display=d?"":"none";
+ nav.innerHTML=d?"":`<button onclick="jump('dash',0)">‹ Home</button><b>${t.name}</b>`;
+ secs.style.display=modes.style.display=d?"none":"";
+ if(d)return;
+ secs.innerHTML=cur().map((s,i)=>`<button class="${i==si?"on":""}" onclick="si=${i};st={};go()">${s.name}</button>`).join("");
+ const wn=weakOf(cur()[si]).length;
+ modes.innerHTML=[["quiz","Quiz"],["cards","Flashcards"],["list","Revise"],["weak","Weak spots"+(wn?` (${wn})`:"")]].map(([k,n])=>`<button class="${k==mode?"p":""}" onclick="mode='${k}';st={};go()">${n}</button>`).join("");
+ if(area=="pol"&&si==1)modes.innerHTML+=`<button style="grid-column:1/-1" class="tg ${flt?"on":""}" onclick="flt=!flt;st={};go()">★ Must-know only</button>`;
+}
+let hk="dash|0|quiz",popping=0;
+try{history.replaceState({a:"dash",i:0,m:"quiz"},"")}catch(e){}
+addEventListener("popstate",e=>{const x=e.state;if(!x)return;popping=1;area=x.a;si=x.i;mode=x.m;st={};go()});
+function go(){head();area=="dash"?dash():({quiz,cards,list,weak:quiz}[mode])();scrollTo(0,0);
+ const k=area+"|"+si+"|"+mode;if(k!=hk&&!popping){try{history.pushState({a:area,i:si,m:mode},"")}catch(e){}}hk=k;popping=0}
+function quiz(){
+ const s=cur()[si];
+ const W=mode=="weak"?weakOf(s):null;
+ if(W&&!W.length){view.innerHTML=`<div class="card"><p class="q">No weak spots here yet</p><p class="note">Items you get wrong more often than right will collect here. Take a normal quiz first, then come back.</p><div class="row"><button class="p" onclick="mode='quiz';st={};go()">Start a quiz</button></div></div>`;return}
+ if(!st.qs){st.qs=sh(W||pool(s)).slice(0,10).map(it=>{
+  if(s.g){const r=s.g(it,s.items);return{q:r.q,ans:r.ans,opts:sh([r.ans,...sh([...new Set(r.pool.filter(p=>p!=r.ans))]).slice(0,3)]),n:`${it.t} · ${it.w} · ${it.n}`,it}}
+  const rev=Math.random()<.5;let q,ans,opts;
+  if(!rev){q=`${s.who} “${it.t}”?`;ans=it.w;opts=sh([...new Set(s.items.map(x=>x.w).filter(w=>w!=it.w))]).slice(0,3)}
+  else{q=`${s.by} ${it.w}?`;ans=it.t;opts=sh(s.items.filter(x=>x.w!=it.w).map(x=>x.t)).slice(0,3)}
+  return{q,ans,opts:sh([ans,...opts]),n:it.n,it}});st.i=0;st.sc=0;st.miss=[];st.done=false}
+ if(st.i>=st.qs.length){
+  if(!st.logged){st.logged=1;rnd()}
+  view.innerHTML=`<div class="card"><p class="q">Score: ${st.sc} / ${st.qs.length}</p>${st.miss.length?`<div class="list">${st.miss.map(m=>`<div>${esc(m.it.t)}<span>${esc(m.it.w)}</span></div>`).join("")}</div>`:`<p>Perfect round.</p>`}<div class="row"><button class="p" onclick="st={};go()">New round</button></div></div>`;return}
+ const c=st.qs[st.i];
+ view.innerHTML=`<div class="card"><div class="meta"><span>Question ${st.i+1} / ${st.qs.length}</span><span>Score ${st.sc}</span></div><div class="bar"><i style="width:${st.i/st.qs.length*100}%"></i></div><p class="q">${esc(c.q)}</p>${c.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}<div id="fb"></div></div>`;
+ view.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const o=c.opts[b.dataset.k],right=o==c.ans;
+  view.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(c.opts[x.dataset.k]==c.ans)x.classList.add("ok")});
+  rec(s.name,c.it,right);if(right)st.sc++;else{b.classList.add("no");st.miss.push(c)}
+  fb.innerHTML=`${right?`<p class="note" style="color:var(--ok);font-weight:600">✓ Correct</p>`:`<p class="note" style="color:var(--no);font-weight:600">✗ Incorrect · answer: ${esc(c.ans)}</p>`}${c.n?`<p class="note">${esc(c.n)}</p>`:""}<div class="row"><button class="p" id="nx">${st.i+1<st.qs.length?"Next":"Finish"}</button></div>`;
+  nx.onclick=()=>{st.i++;quiz();scrollTo(0,0)};nx.scrollIntoView({block:"nearest",behavior:"smooth"})})}
+function cards(){
+ const s=cur()[si];
+ if(!st.deck){st.deck=sh(pool(s));st.tot=st.deck.length;st.k=0;st.f=false;st.got=0}
+ if(!st.deck.length){view.innerHTML=`<div class="card"><p class="q">Deck cleared. Mastered ${st.got} cards.</p><button class="p" onclick="st={};go()">Restart</button></div>`;return}
+ const c=st.deck[0];
+ view.innerHTML=`<div class="meta"><span>${st.deck.length} left</span><span>Tap card to flip</span></div><div class="bar"><i style="width:${(st.tot-st.deck.length)/st.tot*100}%"></i></div><div class="card flip" id="fc"><div>${st.f?esc(c.w):esc(c.t)}</div>${st.f&&c.n?`<small>${esc(c.n)}</small>`:`<small>${st.f?"":s.lab+"?"}</small>`}</div><div class="row"><button id="ag">Again</button><button class="p" id="gt">Got it</button></div>`;
+ fc.onclick=()=>{st.f=!st.f;cards()};
+ ag.onclick=()=>{rec(s.name,c,false);st.deck.push(st.deck.shift());st.f=false;cards()};
+ gt.onclick=()=>{rec(s.name,c,true);st.deck.shift();st.got++;st.f=false;cards()}}
+function list(){
+ const s=cur()[si],q=(st.q||"").toLowerCase();
+ view.innerHTML=`<input type="search" id="se" placeholder="Search ${s.name.toLowerCase()}" value="${esc(st.q||"")}"><div class="card list">${pool(s).filter(x=>(x.t+x.w+x.n).toLowerCase().includes(q)).map(x=>`<div>${x.h?"★ ":""}${esc(x.t)}<span>${esc(x.w)}${s.g&&x.n?" · "+esc(x.n):""}</span></div>`).join("")||"No matches"}</div>`;
+ se.oninput=e=>{st.q=e.target.value;const p=e.target.selectionStart;list();se.focus();se.setSelectionRange(p,p)}}
+let rt;
+function resetAsk(){
+ if(rs.dataset.c){clearTimeout(rt);save(blank());try{localStorage.removeItem(K)}catch(e){}go();return}
+ rs.dataset.c=1;rs.textContent="Tap again to erase all progress";rs.style.cssText="color:var(--no);border-color:var(--no)";
+ rt=setTimeout(()=>{delete rs.dataset.c;rs.textContent="Reset progress";rs.style.cssText=""},4000)}
+function dash(){
+ const d=load(),A=Object.values(d.secs).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]),n=A[0]+A[1];
+ let sk=0;for(let o=d.days[ymd()]?0:1;d.days[ymd(o)];o++)sk++;
+ const tile=(b,l)=>`<div class="tile"><b>${b}</b><span>${l}</span></div>`;
+ const learned=s=>s.items.filter(it=>(d.items[s.name+"|"+it.t]||[0])[0]>=2).length;
+ const topics=T.map(t=>{const tot=t.L.reduce((a,s)=>a+s.items.length,0),l=t.L.reduce((a,s)=>a+learned(s),0);
+  return`<div class="card topic" style="margin-top:10px"><div class="meta"><span><b>${t.name}</b></span><span>${l} / ${tot} learned</span></div><div class="bar"><i style="width:${l/tot*100}%"></i></div><p class="note" style="margin:8px 0 0">${t.desc}</p><div class="row">${t.L.map((s,i)=>`<button onclick="jump('${t.id}',${i})">${s.name}<small>${learned(s)}/${s.items.length}</small></button>`).join("")}</div></div>`}).join("");
+ const weak=[];T.forEach(t=>t.L.forEach(s=>s.items.forEach(it=>{const x=d.items[s.name+"|"+it.t];if(x&&x[1]>x[0])weak.push([x[1]-x[0],it])})));
+ weak.sort((a,b)=>b[0]-a[0]);
+ view.innerHTML=`<h2 style="margin-top:4px">Topics</h2>${topics}
+ <h2>Your progress</h2><div class="grid">${tile(n,"Answers so far")}${tile(n?Math.round(A[0]/n*100)+"%":"–","Accuracy")}${tile(d.days[ymd()]||0,"Answered today")}${tile(sk+(sk==1?" day":" days"),"Current streak")}</div>
+ <h2>Weak spots</h2>${weak.length?`<div class="card list">${weak.slice(0,8).map(w=>`<div>${esc(w[1].t)}<span>${esc(w[1].w)}</span></div>`).join("")}</div>`:`<p class="note">Items you miss more often than you get right will show up here.</p>`}
+ <p class="note">An item counts as learned after 2 correct answers. Progress is saved in this browser. ${d.rounds} quiz rounds finished. </p><div class="row"><button id="rs" onclick="resetAsk()">Reset progress</button></div><p class="note" id="rsn"></p>`}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+go();
+</script></body></html>
